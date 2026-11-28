@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css?family=Open+Sans|Open+Sans+Condensed:300,700');
+  @import url('https://fonts.googleapis.com/css?family=Open+Sans|Open+Sans+Condensed:300,700');
 
 html, body {
   height: 100%;
@@ -93,6 +93,7 @@ footer {
   font-size: 24px;
   font-weight: bold;
   text-align: center;
+  text-shadow: 2px 2px 0 var(--pokemon-type-color);
   text-transform: capitalize;
 }
 
