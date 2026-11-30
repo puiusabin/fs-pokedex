@@ -4,9 +4,7 @@ on:
     push:
         branches:
             - main
-    pull_request:
-        branches: [main]
-        types: [opened, synchronize]
+            - add-feature-skip-commit
 
 jobs:
     a_test_job:
