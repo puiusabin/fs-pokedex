@@ -37,10 +37,10 @@ jobs:
 
   deploy:
     needs: [build_and_test]
+    if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     steps:
       - name: Trigger deployment
-        if: ${{ github.event_name == 'push' }}
         run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
   notify_success:
     needs: [deploy]
@@ -63,7 +63,7 @@ jobs:
 
   tag_release:
     needs: [deploy]
-    if: ${{ && !contains(join(github.event.commits.*.message), '#skip') }}
+    if: ${{ !contains(join(github.event.commits.*.message), '#skip') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
