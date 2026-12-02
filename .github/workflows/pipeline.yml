@@ -37,14 +37,14 @@ jobs:
 
   deploy:
     needs: [build_and_test]
-    runs-on: ubuntu_latest
+    runs-on: ubuntu-latest
     steps:
       - name: Trigger deployment
         if: ${{ github.event_name == 'push' }}
         run: curl ${{ secrets.RENDER_DEPLOY_HOOK }}
   notify_success:
     needs: [deploy]
-    runs-on: ubuntu_latest
+    runs-on: ubuntu-latest
     steps:
       - name: Notify deploy success
         uses: sarisia/actions-status-discord@v1
@@ -53,7 +53,7 @@ jobs:
   notify_failure:
     needs: [build_and_test, deploy]
     if: ${{failure()}}
-    runs-on: ubuntu_latest
+    runs-on: ubuntu-latest
     steps:
       - uses: sarisia/actions-status-discord@v1
         with:
@@ -63,14 +63,13 @@ jobs:
 
   tag_release:
     needs: [deploy]
-    if: ${{ github.event_name == 'push'  && !contains(join(github.event.commits.*.message), '#skip') }}
+    if: ${{ && !contains(join(github.event.commits.*.message), '#skip') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - name: Bump version and push tag
-
         uses: anothrNick/github-tag-action@1.75.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
